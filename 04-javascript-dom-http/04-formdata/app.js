@@ -1,5 +1,8 @@
 export function collectionFromFormData(formData) {
-  // TODO: devuelve { title, category, favorite } con título normalizado.
+  const title = formData.get('title').trim();
+  const category = formData.get('category');
+  const favorite = formData.get('favorite') === 'on';
+  return { title: title, category: category, favorite: favorite };
 }
 
 if (typeof document !== 'undefined') {
@@ -7,10 +10,13 @@ if (typeof document !== 'undefined') {
   const output = document.querySelector('[data-output]');
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+
+    const isValid = form.reportValidity();
+    if (!isValid) {
+      return;
+    }
+
     const collection = collectionFromFormData(new FormData(form));
-    // TODO: muestra un resumen seguro usando textContent o nodos.
-    output.textContent = '';
-    void collection;
+    output.textContent = 'Colección guardada: ' + collection.title;
   });
 }
