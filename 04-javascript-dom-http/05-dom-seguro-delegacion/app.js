@@ -5,12 +5,48 @@ let comments = [
 const list = document.querySelector('[data-comments]');
 
 function render() {
-  // TODO: limpia y crea li, texto y boton con createElement/textContent.
+  list.textContent = '';
+
+  for (const comment of comments) {
+    const item = document.createElement('li');
+    const text = document.createTextNode(comment.author + ': ' + comment.text);
+    item.appendChild(text);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.id = comment.id;
+    if (comment.favorite) {
+      button.textContent = 'Quitar favorito';
+    } else {
+      button.textContent = 'Marcar favorito';
+    }
+    item.appendChild(button);
+
+    list.appendChild(item);
+  }
 }
 
 list.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-id]');
-  if (!button) return;
-  // TODO: actualiza comments de forma inmutable y vuelve a renderizar.
+  if (!button) {
+    return;
+  }
+
+  const updatedComments = [];
+  for (const comment of comments) {
+    if (comment.id === button.dataset.id) {
+      updatedComments.push({
+        id: comment.id,
+        author: comment.author,
+        text: comment.text,
+        favorite: !comment.favorite,
+      });
+    } else {
+      updatedComments.push(comment);
+    }
+  }
+  comments = updatedComments;
+
+  render();
 });
 render();
