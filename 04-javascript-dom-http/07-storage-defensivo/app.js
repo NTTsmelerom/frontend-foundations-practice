@@ -1,8 +1,24 @@
 const KEY = 'frontend-foundations-density';
+const ALLOWED_VALUES = ['comfortable', 'compact'];
+
 export function readDensity(storage = localStorage) {
-  // TODO: devuelve comfortable o compact; recupera comfortable ante JSON invalido.
-  void storage;
-  return 'comfortable';
+  const raw = storage.getItem(KEY);
+  if (raw === null) {
+    return 'comfortable';
+  }
+
+  let value;
+  try {
+    value = JSON.parse(raw);
+  } catch (error) {
+    return 'comfortable';
+  }
+
+  if (ALLOWED_VALUES.includes(value)) {
+    return value;
+  } else {
+    return 'comfortable';
+  }
 }
 
 const select = document.querySelector('[data-density]');
@@ -13,6 +29,7 @@ function render() {
   output.textContent = `Densidad actual: ${density}`;
 }
 select.addEventListener('change', () => {
-  // TODO: persiste el valor como JSON y renderiza.
+  localStorage.setItem(KEY, JSON.stringify(select.value));
+  render();
 });
 render();
